@@ -50,7 +50,11 @@
       const wanted = item.dataset.filter;
       for (const p of document.querySelectorAll("[data-kind]")) {
         p.hidden = wanted!=="all" && p.dataset.kind!==wanted;
-        if(!p.hidden && !reduced.matches) p.animate([{opacity:.25,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.17,.75,.33,1)"});
+        if(!p.hidden && !reduced.matches){
+          const tile=p.querySelector(".still");
+          tile.getAnimations().filter(a=>a.id==="change-set").forEach(a=>a.cancel());
+          tile.animate([{opacity:.4},{opacity:1}],{id:"change-set",duration:210,easing:"ease-out"});
+        }
       }
     };
   }

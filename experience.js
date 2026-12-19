@@ -7,6 +7,15 @@
   const shelf=$("#work"),gallery=$(".gallery"),tabs=$("#project-tabs");
   const indexButton=$("#grid-view"),stageButton=$("#carousel-view");
   let stage=true, chosen=0, all=$$(".gallery article"), active=all.slice(), start=null, block=false;
+  let swapTimer, moveFrame=0, shift=0;
+  function switching(){
+    if(!gallery.classList.contains("switching")){
+      gallery.classList.add("switching");
+      gallery.dispatchEvent(new Event("quiet"));
+    }
+    clearTimeout(swapTimer);
+    swapTimer=setTimeout(()=>gallery.classList.remove("switching","coasting"),480);
+  }
   $(".layouts").hidden=false;
   const tints=["184,70,39","179,130,14","163,52,22","158,99,45","179,133,59"];
   const modulo=(i,n)=>(i%n+n)%n;
@@ -21,8 +30,17 @@
     all.forEach(item=>{
       const i=active.indexOf(item);
       const position=modulo(i-chosen+Math.floor(active.length/2),active.length)-Math.floor(active.length/2);
-      if(deck && i!==-1)item.dataset.place=position;
-      else item.removeAttribute("data-place");
+      if(deck && i!==-1){
+        const prior=Number(item.dataset.place);
+        if(prior!==position) {
+          // Recycle the card on the far edge, never slide it across the front.
+          if(Math.abs(prior-position)>1){
+            item.style.transition="none";
+            requestAnimationFrame(()=>requestAnimationFrame(()=>item.style.removeProperty("transition")));
+          }
+          item.dataset.place=position;
+        }
+      } else item.removeAttribute("data-place");
       for(const a of item.querySelectorAll("a")){
         if(deck && position!==0)a.setAttribute("tabindex","-1");
         else a.removeAttribute("tabindex");
@@ -33,6 +51,8 @@
     [...tabs.children].forEach((b,i)=>b.setAttribute("aria-pressed",String(i===chosen)));
   }
   function select(i) {
+    if(modulo(i,active.length)===chosen)return;
+    switching();
     chosen=modulo(i,active.length);
     render();
   }
@@ -47,8 +67,9 @@
     }));
     render();
   }
-  indexButton.onclick=()=>{stage=false;render()};
+  indexButton.onclick=()=>{switching();stage=false;render()};
   stageButton.onclick=()=>{
+    switching();
     stage=true;
     if(active.length<3)$('[data-filter="all"]').click();
     else render();
@@ -73,9 +94,15 @@
       if(Math.abs(dy)>Math.abs(dx)+7){start=null;return}
       if(Math.abs(dx)<8)return;
       gallery.setPointerCapture(e.pointerId);
+      switching();
+      gallery.classList.remove("coasting");
       start.moved=true;gallery.classList.add("pulling");
     }
-    gallery.style.setProperty("--pull",Math.min(130,Math.max(-130,dx*.52))+"px");
+    shift=Math.min(120,Math.max(-120,dx*.60));
+    if(!moveFrame)moveFrame=requestAnimationFrame(()=>{
+      moveFrame=0;
+      gallery.style.setProperty("--shift",shift+"px");
+    });
   });
   function finish(e){
     if(!start)return;
@@ -83,8 +110,11 @@
       const delta=start.x-e.clientX;
       block=true;
       setTimeout(()=>{block=false},260);
+      cancelAnimationFrame(moveFrame);moveFrame=0;
+      switching();
+      gallery.classList.add("coasting");
       gallery.classList.remove("pulling");
-      gallery.style.removeProperty("--pull");
+      gallery.style.removeProperty("--shift");
       if(Math.abs(delta)>30&&e.type==="pointerup") select(chosen+Math.sign(delta));
     }
     start=null;
@@ -135,26 +165,48 @@
   statement.replaceChildren(...words);
   const headings=[$("#work"),$("#about"),$("#contact")], nav=$$(".mast nav a"),header=$(".mast");
   const marker=$(".edit-position"),read=$(".read-head");
-  let queued=false;
+  const body=document.body,strip=$(".edit-strip");
+  let queued=false,endScroll=0,previousSection=-1,previousCount=-1;
   function scroll(){
     queued=false;
+    // Finish layout reads before changing any classes or transforms.
     const y=window.scrollY,h=innerHeight;
     const pct=Math.min(1,Math.max(0,y/(document.documentElement.scrollHeight-h||1)));
-    read.style.setProperty("--read",pct);
-    header.classList.toggle("docked",y>38);
     const lane=Math.min(1,Math.max(0,y/(shelf.offsetTop||1)));
-    marker.style.setProperty("--playhead",(5+90*lane)+"%");
-    const activeSection=headings.findLastIndex(s=>s.getBoundingClientRect().top<h*.38);
-    nav.forEach((link,i)=>{
-      if (i===activeSection && i<2)link.setAttribute("aria-current","location");
-      else link.removeAttribute("aria-current");
-    });
+    const stripX=(.05+.90*lane)*strip.clientWidth;
+    let activeSection=-1;
+    headings.forEach((s,i)=>{if(s.getBoundingClientRect().top<h*.38)activeSection=i});
     const r=statement.getBoundingClientRect();
-    const count=Math.round((h*.96-r.top)/(.33*h)*words.length);
-    words.forEach((w,i)=>w.classList.toggle("dim",i>=count));
+    const count=Math.min(words.length,Math.max(0,Math.round((h*.96-r.top)/(.33*h)*words.length)));
+    read.style.transform="scaleX("+pct+")";
+    header.classList.toggle("docked",y>38);
+    marker.style.transform="translate3d("+stripX+"px,0,0)";
+    if(previousSection!==activeSection){
+      previousSection=activeSection;
+      nav.forEach((link,i)=>{
+        if (i===activeSection && i<2)link.setAttribute("aria-current","location");
+        else link.removeAttribute("aria-current");
+      });
+    }
+    if(previousCount!==count){
+      previousCount=count;
+      words.forEach((w,i)=>w.classList.toggle("dim",i>=count));
+    }
   }
   function schedule(){if(!queued){queued=true;requestAnimationFrame(scroll)}}
-  window.addEventListener("scroll",schedule,{passive:true});
+  window.addEventListener("scroll",()=>{
+    if(!endScroll){
+      body.classList.add("scroll-busy");
+      gallery.dispatchEvent(new Event("quiet"));
+    }
+    clearTimeout(endScroll);
+    endScroll=setTimeout(()=>{
+      endScroll=0;
+      body.classList.remove("scroll-busy");
+      document.dispatchEvent(new Event("scrollrest"));
+    },115);
+    schedule();
+  },{passive:true});
   window.addEventListener("resize",schedule);
   document.fonts.ready.then(schedule);
   scroll();
