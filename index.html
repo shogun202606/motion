@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <title>Huan C. — Motion Designer</title>
+  <meta name="description" content="Watch Huan C.’s motion design portfolio. Original SaaS demos, interface animations and 3D product films, with a 36-second showreel.">
+  <meta name="theme-color" content="#101010">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Huan C. — Products in motion">
+  <meta property="og:description" content="Five independent films, from mobile apps to the moving parts inside a speaker.">
+  <meta property="og:image" content="https://shogun202606.github.io/motion/media/social.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="preload" href="fonts/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="media/hero.webp">
+  <link rel="stylesheet" href="style.css">
+  <script src="portfolio.js" defer></script>
+</head>
+<body id="top">
+  <svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+    <symbol id="play" viewBox="0 0 24 24"><path d="M6 4.7Q6 2.7 7.8 3.7L20 11q1.7 1 0 2L7.8 20.3Q6 21.3 6 19.3Z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><rect x="5" y="4" width="4.6" height="16" rx="1" fill="currentColor" stroke="none"/><rect x="14.4" y="4" width="4.6" height="16" rx="1" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="mail" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="M3 6.5 12 13l9-6.5"/></symbol>
+    <symbol id="link" viewBox="0 0 24 24"><path d="m10 14 4-4m-3-3 2-2a4.24 4.24 0 0 1 6 6l-2 2m-4 4-2 2a4.24 4.24 0 0 1-6-6l2-2"/></symbol>
+    <symbol id="copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2.5"/><path d="M15 5V4a1 1 0 0 0-1-1H5a2 2 0 0 0-2 2v9a1 1 0 0 0 1 1h1"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="M5 5l14 14M19 5 5 19"/></symbol>
+  </svg>
+  <header class="wrap mast">
+    <a href="#top" class="brand" aria-label="Huan C. home"><img src="mark.svg" alt="" width="38" height="38">Huan C.</a>
+    <nav aria-label="Main"><a href="#work">Work</a><a href="#about">About</a><a class="contact-link" href="#contact"><svg aria-hidden="true"><use href="#mail"/></svg>Get in touch</a></nav>
+  </header>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="art">
+        <video id="loop" width="1600" height="900" disablepictureinpicture muted loop playsinline preload="none" poster="media/hero.webp" aria-hidden="true"></video>
+      </div>
+      <div class="wrap composition">
+        <div class="intro">
+          <h1 id="hero-title">Products<br><em>in motion<span>.</span></em></h1>
+          <p>I’m Huan, a motion designer creating SaaS demos, app animations and 3D product films.</p>
+          <a class="reel" data-film="reel" href="media/reel.mp4"><svg aria-hidden="true"><use href="#play"/></svg>Play showreel<span>0:36</span></a>
+        </div>
+        <div class="art-caption">
+          <a href="media/vyroqe.mp4" data-film="vyroqe" aria-label="Watch VYROQE speaker film">VYROQE <span>/</span> Speaker study</a>
+          <button id="loop-toggle" aria-label="Play background animation" type="button" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+        </div>
+      </div>
+    </section>
+    <section id="work" class="wrap work" aria-labelledby="work-title">
+      <div class="section-head">
+        <h2 id="work-title">Selected work</h2>
+        <div class="filters" role="group" aria-label="Filter projects" hidden>
+          <button data-filter="all" aria-pressed="true">All</button>
+          <button data-filter="ui" aria-pressed="false">Apps &amp; SaaS</button>
+          <button data-filter="product" aria-pressed="false">3D products</button>
+        </div>
+      </div>
+      <div class="gallery">
+        <article data-kind="ui">
+          <a href="media/foldmark.mp4" data-film="foldmark" aria-label="Play Foldmark, one minute">
+            <div class="still"><img src="media/foldmark.webp" width="1080" height="608" alt="Light trails curl above the water in a festival poster"><span class="stamp">1:00</span></div>
+            <h3>Foldmark</h3><p>SaaS product demo</p>
+          </a>
+        </article>
+        <article data-kind="ui">
+          <a href="media/pipplu.mp4" data-film="pipplu" aria-label="Play Pipplu, 36 seconds">
+            <div class="still"><img src="media/pipplu.webp" width="1080" height="608" alt="An illustrated shared meal and a receipt"><span class="stamp">0:36</span></div>
+            <h3>Pipplu</h3><p>Mobile app animation</p>
+          </a>
+        </article>
+        <article data-kind="ui">
+          <a href="media/knotcue.mp4" data-film="knotcue" aria-label="Play Knotcue, 36 seconds">
+            <div class="still"><img src="media/knotcue.webp" width="1080" height="608" alt="A tangle of red light trails and 184 software alerts"><span class="stamp">0:36</span></div>
+            <h3>Knotcue</h3><p>Developer tool explainer</p>
+          </a>
+          <a href="media/knotcue-vertical.mp4" data-film="knotcue-vertical" class="vertical"><i></i>Vertical cut</a>
+        </article>
+        <article data-kind="product">
+          <a href="media/vyroqe.mp4" data-film="vyroqe" aria-label="Play VYROQE, 15 seconds">
+            <div class="still"><img loading="lazy" src="media/vyroqe.webp" width="1280" height="720" alt="A black and brass speaker in a walnut listening room"><span class="stamp">0:15</span></div>
+            <h3>VYROQE</h3><p>3D speaker breakdown</p>
+          </a>
+        </article>
+        <article data-kind="product">
+          <a href="media/savrene.mp4" data-film="savrene" aria-label="Play SAVRENE, 15 seconds">
+            <div class="still"><img loading="lazy" src="media/savrene.webp" width="1280" height="720" alt="A glass serum bottle catching warm sunlight above rippling water"><span class="stamp">0:15</span></div>
+            <h3>SAVRENE</h3><p>3D skincare film</p>
+          </a>
+        </article>
+      </div>
+    </section>
+    <section class="wrap about" id="about">
+      <h2>About me</h2>
+      <div><p>I use animation and code to show how products work, from a tap on a phone to the moving parts inside a speaker.</p>
+        <p>I’m based in China (UTC+8) and work remotely. These are independent concepts. I designed the visuals, animated the scenes and built the soundtracks, using AI-assisted code in production.</p>
+        <details id="credits">
+          <summary>Music &amp; credits</summary>
+          <p>Foldmark features “MuldjordKit” by Lars Muldjord (<a href="https://www.drumgizmo.org/">DrumGizmo</a>), FreePats version, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The samples were edited, layered and mixed into an original score.</p>
+          <p>The showreel and product films use original arrangements with CC0 samples from Versilian Studios’ VSCO 2 Community Edition, Meta Open Sound, Stargate and Lavender. The speaker assembly is an illustrative design study.</p>
+          <p>Typefaces &nbsp; <a href="fonts/OFL-dm-sans.txt">DM Sans</a> and <a href="fonts/OFL-instrument-serif.txt">Instrument Serif</a>.</p>
+        </details>
+      </div>
+    </section>
+    <section id="contact" class="wrap contact">
+      <h2>Let’s <em>talk<span>.</span></em></h2>
+      <p>Send me a few lines about your product, your audience and your timeline.</p>
+      <div class="address"><a href="mailto:shogun202011@gmail.com">shogun202011@gmail.com</a><button id="copy-email" aria-label="Copy email address" title="Copy email address"><svg aria-hidden="true"><use href="#copy"/></svg></button></div>
+      <div class="notice" role="status"></div>
+    </section>
+  </main>
+  <footer class="wrap"><span>© 2026 Huan C.</span><a href="#top">Back to top</a></footer>
+  <dialog id="theater" aria-labelledby="film-title">
+    <div class="screen">
+      <div class="bar">
+        <button type="button" id="leave" aria-label="Close player" autofocus><svg aria-hidden="true"><use href="#close"/></svg><span>Close</span></button>
+        <button id="copy-film"><svg aria-hidden="true"><use href="#link"/></svg><span>Copy film link</span></button>
+      </div>
+      <div class="stage">
+        <video id="player" controls playsinline preload="none"></video>
+        <button id="start" aria-label="Play film" hidden><svg aria-hidden="true"><use href="#play"/></svg></button>
+      </div>
+      <div class="film-info">
+        <div><h2 id="film-title"></h2><p id="synopsis"></p></div>
+        <div class="watch-more"><button id="alternate" hidden></button><button id="next">Next film<svg aria-hidden="true"><use href="#play"/></svg></button></div>
+      </div>
+      <p id="failed" hidden>Video didn’t load. <a id="direct">Open the MP4</a></p>
+      <div class="notice" role="status"></div>
+    </div>
+  </dialog>
+</body>
+</html>
