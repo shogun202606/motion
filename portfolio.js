@@ -8,10 +8,15 @@
     knotcue: ["Knotcue", "Six streams of activity lead from 184 alerts to one expired key. I designed the interface, animated the data and scored the keystrokes.", "vyroqe"],
     "knotcue-vertical": ["Knotcue · Vertical cut", "I rebuilt the opening with 184 tiles and gave the viewer a single path to follow down the phone screen.", "vyroqe"],
     vyroqe: ["VYROQE", "I pulled a speaker apart in 3D and dropped the music out as the copper voice coil came into view. The beat returns with the cone’s first movement.", "savrene"],
-    savrene: ["SAVRENE", "One drop connects the pipette, the surface of the serum and the ripples beneath the bottle. I modeled, lit and animated the scene in 3D.", "foldmark"]
+    savrene: ["SAVRENE", "One drop connects the pipette, the surface of the serum and the ripples beneath the bottle. I modeled, lit and animated the scene in 3D.", "too-easy"],
+    "too-easy": ["Too Easy", "Four players, one shared screen. I cut two missed jumps side by side, kept the live reactions and saved a flashback for the punchline.", "foldmark"]
   };
   const theater = $("#theater"), player = $("#player"), loop = $("#loop"), toggle = $("#loop-toggle");
   const start = $("#start"), alt = $("#alternate"), error = $("#failed");
+  const credit = $("#edit-credit"), fullCredit = credit.querySelector("details");
+  const gameSource = $("#game-source").cloneNode(true);
+  gameSource.removeAttribute("id");
+  fullCredit.append(gameSource);
   const reduced = window.matchMedia("(prefers-reduced-motion: reduce)");
   let current = "", firstTrigger = null, sequence = 0;
   let previewAllowed = !reduced.matches && !navigator.connection?.saveData;
@@ -73,6 +78,8 @@
     $("#film-title").textContent = name;
     document.title = name + " — Huan C. / Motion Design";
     $("#synopsis").textContent = synopsis;
+    credit.hidden = slug !== "too-easy";
+    fullCredit.open = false;
     $("#next").setAttribute("aria-label","Next film: " + projects[projects[slug][2]][0]);
     alt.hidden = !slug.startsWith("knotcue");
     alt.textContent = slug==="knotcue" ? "Watch vertical · 0:15" : "Watch widescreen · 0:36";

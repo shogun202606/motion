@@ -17,7 +17,7 @@
     swapTimer=setTimeout(()=>gallery.classList.remove("switching","coasting"),480);
   }
   $(".layouts").hidden=false;
-  const tints=["184,70,39","179,130,14","163,52,22","158,99,45","179,133,59"];
+  const tints=["184,70,39","179,130,14","163,52,22","158,99,45","179,133,59","162,86,54"];
   const modulo=(i,n)=>(i%n+n)%n;
   function render() {
     const deck=stage && active.length>=3;
@@ -132,6 +132,7 @@
   build();
   function selectPlaying() {
     const slug=location.hash.slice(1).replace("-vertical","");
+    if(all.some(item=>item.hidden&&item.querySelector("a").dataset.film===slug))$('[data-filter="all"]').click();
     const index=active.findIndex(item=>item.querySelector("a").dataset.film===slug);
     if(index!==-1 && stage && index!==chosen)select(index);
   }

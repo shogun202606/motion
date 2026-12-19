@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
   <title>Huan C. — Motion Designer</title>
-  <meta name="description" content="Watch Huan C.’s motion design portfolio. Original SaaS demos, interface animations and 3D product films, with a 36-second showreel.">
+  <meta name="description" content="Watch Huan C.’s motion design and editing portfolio. SaaS demos, interface animations, 3D product films, gameplay editing and a 36-second showreel.">
   <meta name="theme-color" content="#101010">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Huan C. — Products in motion">
-  <meta property="og:description" content="Five independent films, from mobile apps to the moving parts inside a speaker.">
+  <meta property="og:description" content="Motion design and editing for software, physical products and gameplay.">
   <meta property="og:image" content="https://shogun202606.github.io/motion/media/social.jpg">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
@@ -17,10 +17,10 @@
   <link rel="preload" as="image" href="media/hero.webp">
   <link rel="stylesheet" href="style.css?v=3">
   <link rel="stylesheet" href="motion.css?v=3">
-  <link rel="stylesheet" href="experience.css?v=3">
-  <script src="portfolio.js?v=3" defer></script>
+  <link rel="stylesheet" href="experience.css?v=4">
+  <script src="portfolio.js?v=4" defer></script>
   <script src="studio.js?v=3" defer></script>
-  <script src="experience.js?v=3" defer></script>
+  <script src="experience.js?v=4" defer></script>
   <script src="sculpture.js?v=3" defer></script>
 </head>
 <body id="top">
@@ -68,6 +68,7 @@
           <button data-filter="all" aria-pressed="true">All</button>
           <button data-filter="ui" aria-pressed="false">Apps &amp; SaaS</button>
           <button data-filter="product" aria-pressed="false">3D products</button>
+          <button data-filter="edit" aria-pressed="false">Editing</button>
         </div>
         <div class="layouts" role="group" aria-label="Display projects" hidden>
           <button aria-label="Carousel view" title="Carousel view" id="carousel-view" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5.5" y="5" width="13" height="14" rx="2"/><path d="M2 7v10M22 7v10"/></svg></button>
@@ -107,6 +108,12 @@
             <h3>SAVRENE</h3><p>3D skincare film</p>
           </a>
         </article>
+        <article data-kind="edit">
+          <a href="media/too-easy.mp4" data-film="too-easy" aria-label="Play Too Easy, 36 seconds">
+            <div class="still"><img loading="lazy" src="media/too-easy.webp" width="1280" height="720" alt="A four-player round of Ultimate Chicken Horse"><span class="stamp">0:36</span></div>
+            <h3>Too Easy</h3><p>Gameplay edit · Unofficial</p>
+          </a>
+        </article>
       </div>
       <div class="seek" hidden>
         <button class="prev-card" aria-label="Previous project">Prev</button>
@@ -119,9 +126,10 @@
       <div class="portrait-art"><canvas id="sculpture" aria-hidden="true"></canvas></div>
       <div class="bio"><h2>I’m <em>Huan<span>.</span></em></h2>
         <p class="statement">I use animation and code to show how products work, from a tap on a phone to the moving parts inside a speaker.</p>
-        <p>I’m based in China (UTC+8) and work remotely. These are independent concepts. I designed the visuals, animated the scenes and built the soundtracks, using AI-assisted code in production.</p>
+        <p>I’m based in China (UTC+8) and work remotely. For my five original product concepts, I designed the visuals, animated the scenes and built the soundtracks with AI-assisted code. I also edit gameplay and live reactions from credited footage.</p>
         <details id="credits">
           <summary>Music &amp; credits</summary>
+          <p id="game-source"><strong>Too Easy</strong> is an unofficial edit of <a href="https://pt.mezzo.moe/videos/watch/e83d5af5-c6f5-4615-aae8-962c35aaae95" target="_blank" rel="noopener noreferrer">Ultimate Chicken Horse – Collab stream with Frosty, Saye and Tlapka</a> by mezzodrinker (mezzo On Demand), 18 February 2023. Recording licensed under <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. I recut and reframed the footage, added captions, split screens and music cues, and remixed the audio. Game by <a href="https://www.cleverendeavourgames.com/fan-creation-policy" target="_blank" rel="noopener noreferrer">Clever Endeavour Games</a>. No commission or endorsement by the studio or players.</p>
           <p>Foldmark features “MuldjordKit” by Lars Muldjord (<a href="https://www.drumgizmo.org/">DrumGizmo</a>), FreePats version, licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. The samples were edited, layered and mixed into an original score.</p>
           <p>The showreel and product films use original arrangements with CC0 samples from Versilian Studios’ VSCO 2 Community Edition, Meta Open Sound, Stargate and Lavender. The speaker assembly is an illustrative design study.</p>
           <p>Typefaces &nbsp; <a href="fonts/OFL-dm-sans.txt">DM Sans</a> and <a href="fonts/OFL-instrument-serif.txt">Instrument Serif</a>.</p>
@@ -150,6 +158,9 @@
       <div class="film-info">
         <div><h2 id="film-title"></h2><p id="synopsis"></p></div>
         <div class="watch-more"><button id="alternate" hidden></button><button id="next">Next film<svg aria-hidden="true"><use href="#play"/></svg></button></div>
+      </div>
+      <div id="edit-credit" hidden>Unofficial fan edit · <a href="https://pt.mezzo.moe/videos/watch/e83d5af5-c6f5-4615-aae8-962c35aaae95" target="_blank" rel="noopener noreferrer">Stream by mezzodrinker</a> · <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>
+        <details><summary>Full credits</summary></details>
       </div>
       <p id="failed" hidden>Video didn’t load. <a id="direct">Open the MP4</a></p>
       <div class="notice" role="status"></div>
