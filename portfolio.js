@@ -33,6 +33,7 @@
   }
   toggle.hidden = false;
   toggle.onclick = () => {previewAllowed = loop.paused; preview()};
+  loop.addEventListener("manual",()=>{previewAllowed=false; loop.pause(); paintToggle()});
   loop.addEventListener("play",paintToggle);
   loop.addEventListener("pause",paintToggle);
   loop.addEventListener("error",()=>{toggle.hidden=true});
@@ -47,7 +48,10 @@
     item.onclick = () => {
       for(const option of filterBar.children) option.setAttribute("aria-pressed",String(item===option));
       const wanted = item.dataset.filter;
-      for (const p of document.querySelectorAll("[data-kind]")) p.hidden = wanted!=="all" && p.dataset.kind!==wanted;
+      for (const p of document.querySelectorAll("[data-kind]")) {
+        p.hidden = wanted!=="all" && p.dataset.kind!==wanted;
+        if(!p.hidden && !reduced.matches) p.animate([{opacity:.25,transform:"translateY(12px)"},{opacity:1,transform:"none"}],{duration:380,easing:"cubic-bezier(.17,.75,.33,1)"});
+      }
     };
   }
   function playNow() {
